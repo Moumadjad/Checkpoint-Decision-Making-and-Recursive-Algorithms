@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Decision & Recursion Tasks</title>
+</head>
+
+<body>
+
+    <h1>JavaScript Exercices</h1>
+
+    <button onclick="testLeapYear()">Leap Year</button>
+    <button onclick="testTicket()">Ticket Pricing</button>
+    <button onclick="testFibonacci()">Fibonacci</button>
+    <button onclick="testPalindrome()">Palindrome</button>
+
+    <p id="output"></p>
+
+    <script>
+        // LEAP YEAR CHECKER
+        function isLeapYear(year) {
+            return (year % 400 === 0) ||
+                (year % 4 === 0 && year % 100 !== 0);
+        }
+
+        function testLeapYear() {
+            let year = prompt("Enter a year:");
+            let result = isLeapYear(Number(year));
+            document.getElementById("output").innerText =
+                result ? "Leap Year" : "Not a Leap Year";
+        }
+
+        // TICKET PRICING
+        function ticketPrice(age) {
+            if (age <= 12) return 10;
+            else if (age <= 17) return 15;
+            else return 20;
+        }
+
+        function testTicket() {
+            let age = prompt("Enter your age:");
+            let price = ticketPrice(Number(age));
+            document.getElementById("output").innerText =
+                "Ticket price: $" + price;
+        }
+
+        // RECURSION - FIBONACCI
+        function fibonacci(n) {
+            if (n === 0) return 0;
+            if (n === 1) return 1;
+            return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+
+        function testFibonacci() {
+            let n = prompt("Enter n:");
+            let result = fibonacci(Number(n));
+            document.getElementById("output").innerText =
+                "Fibonacci: " + result;
+        }
+
+        // RECURSION - PALINDROME
+        function cleanString(str) {
+            return str.toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+
+        function isPalindromeRec(str, left, right) {
+            if (left >= right) return true;
+            if (str[left] !== str[right]) return false;
+            return isPalindromeRec(str, left + 1, right - 1);
+        }
+
+        function isPalindrome(str) {
+            str = cleanString(str);
+            return isPalindromeRec(str, 0, str.length - 1);
+        }
+
+        function testPalindrome() {
+            let text = prompt("Enter a text:");
+            let result = isPalindrome(text);
+            document.getElementById("output").innerText =
+                result ? "Palindrome" : "Not a Palindrome";
+        }
+
+    </script>
+
+</body>
+
+</html>
